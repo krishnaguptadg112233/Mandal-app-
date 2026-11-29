@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="mr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>श्री गुरुदेव सेवा मंडळ - भिवंडी</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#FFF7ED}header{background:#EA580C;color:#fff;padding:22px 16px;text-align:center;border-radius:0 0 20px 20px}header h1{margin:0;font-size:22px}.card{background:#fff;margin:14px;padding:16px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.08)}.card h3{margin:0 0 8px;color:#EA580C}input{width:100%;padding:13px;border:2px solid #FDBA74;border-radius:12px;font-size:16px}.btn{width:100%;padding:13px;background:#EA580C;color:#fff;border:0;border-radius:12px;font-size:17px;font-weight:700;margin-top:10px}.member{border-bottom:1px solid #eee;padding:10px 0;display:flex;justify-content:space-between}.small{color:#666;font-size:13px;text-align:center}</style></head>
+<body><header><h1>🙏 श्री गुरुदेव सेवा मंडळ, भिवंडी</h1><p>सदस्य माहिती App</p></header>
+<div class="card"><h3>📢 सूचना</h3><p id="ann">लोड होत आहे...</p></div>
+<div class="card"><h3>🌞 आजचा सुविचार</h3><p id="suvichar">लोड होत आहे...</p></div>
+<div class="card"><h3>🔍 सदस्य शोधा</h3><input id="search" placeholder="क्रमांक टाका... उदा. 1111 किंवा नाव"><button class="btn" onclick="doSearch()">शोधा</button><p id="result" class="small" style="margin-top:12px">वर क्रमांक टाकून शोधा</p></div>
+<div class="card"><h3>👥 सर्व सदस्य (<span id="count">0</span>)</h3><div id="list"></div></div>
+<script>
+const HOME_ID="1V3Y3d_XzH90FhwIcw-HUVYA3nS2hNJ9Pxc-g5cf2Htw";
+const MEMBERS_ID="1DLIbrzNYK_7YAKS-TksfWkygCiTb751RbniNrR4ks6A";
+let members=[];
+async function fetchSheet(id,sheet){const url=`https://docs.google.com/spreadsheets/d/${id}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(sheet)}`;const txt=await (await fetch(url)).text();const json=JSON.parse(txt.substring(47).slice(0,-2));return json.table.rows.map(r=>r.c.map(c=>c?c.v:""));}
+async function load(){try{let home=await fetchSheet(HOME_ID,"Home");if(!home.length)home=await fetchSheet(HOME_ID,"Sheet1");let flat=home.flat().filter(x=>x&&String(x).trim().length>3);if(flat[0])document.getElementById('ann').innerText=flat[0];if(flat[1])document.getElementById('suvichar').innerText=flat[1];}catch(e){document.getElementById('ann').innerText="Sheet Share झालंय का ते बघा";}try{let rows=[];try{rows=await fetchSheet(MEMBERS_ID,"Members");}catch(e){}if(!rows.length)rows=await fetchSheet(MEMBERS_ID,"Sheet1");if(rows.length&&String(rows[0][0]).toLowerCase().includes("क्रम"))rows.shift();members=rows.filter(r=>r[0]).map(r=>({kramank:r[0],name:r[1]||"",phone:r[2]||"",address:r[3]||""}));document.getElementById('count').innerText=members.length;render(members.slice(0,50));}catch(e){document.getElementById('list').innerHTML="Members Sheet उघडत नाहीये";}}
+function render(list){document.getElementById('list').innerHTML=list.map(m=>`<div class="member"><div><b>#${m.kramank}</b> - ${m.name}<br><span class="small">${m.phone} ${m.address}</span></div><div>👤</div></div>`).join("")||"नाही सापडलं";}
+function doSearch(){const q=document.getElementById('search').value.trim().toLowerCase();if(!q)return;const f=members.filter(m=>String(m.kramank).toLowerCase().includes(q)||m.name.toLowerCase().includes(q)||String(m.phone).includes(q));document.getElementById('result').innerHTML=f.length?`<b>${f.length} सापडले</b>`:"नाही सापडलं";render(f);}
+load();
+</script></body></html>
