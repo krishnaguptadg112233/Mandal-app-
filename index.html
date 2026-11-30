@@ -15,4 +15,39 @@ async function load(){try{let home=await fetchSheet(HOME_ID,"Home");if(!home.len
 function render(list){document.getElementById('list').innerHTML=list.map(m=>`<div class="member"><div><b>#${m.kramank}</b> - ${m.name}<br><span class="small">${m.phone} ${m.address}</span></div><div>👤</div></div>`).join("")||"नाही सापडलं";}
 function doSearch(){const q=document.getElementById('search').value.trim().toLowerCase();if(!q)return;const f=members.filter(m=>String(m.kramank).toLowerCase().includes(q)||m.name.toLowerCase().includes(q)||String(m.phone).includes(q));document.getElementById('result').innerHTML=f.length?`<b>${f.length} सापडले</b>`:"नाही सापडलं";render(f);}
 load();
+</script<script>
+const suvicharList = [
+"श्रद्धा असेल तर संकटही संधी वाटते.",
+"सेवा हाच खरा धर्म आहे.",
+"मन शांत असेल तर देव जवळच वाटतो.",
+"चांगले कर्म हेच खरे पुण्य आहे.",
+"नम्रता माणसाला मोठे करते.",
+"सत्य बोलणे हेच सर्वात मोठे व्रत आहे.",
+"देवावर विश्वास ठेवा, मार्ग नक्की सापडेल.",
+"दुसऱ्याला मदत करणे हीच खरी पूजा आहे.",
+"क्रोध सोडा, शांती मिळेल.",
+"आई-वडिलांची सेवा हेच तीर्थ आहे.",
+"मन निर्मळ असेल तर जीवन सुंदर असते.",
+"संयम ठेवला तर यश नक्की मिळते.",
+"प्रेमाने बोलले तर शत्रूही मित्र होतो.",
+"कष्टाशिवाय फळ मिळत नाही.",
+"देवाचे नाव घ्या, मनाला आधार मिळेल.",
+"चांगला विचार हेच चांगले जीवन आहे.",
+"संकटातही धीर सोडू नका.",
+"दान केल्याने मन मोठे होते.",
+"वेळेचा आदर करा, वेळ तुमचा आदर करेल.",
+"माफ करणे हेच मोठेपण आहे.",
+"भक्ती असेल तर भीती नसते.",
+"सकारात्मक विचार करा, आयुष्य बदलेल.",
+"गुरूंचे आशीर्वाद हेच खरे बळ आहे.",
+"शिस्त पाळली तर प्रगती होते.",
+"खरे बोलणे कधीही वाया जात नाही.",
+"देव सगळं बघत असतो.",
+"शांत मन हेच खरे सुख आहे.",
+"चांगली संगत माणसाला घडवते.",
+"आजचा दिवस देवाला अर्पण करा.",
+"श्री गुरुदेवांचा आशीर्वाद सदैव राहो."
+];
+let today = new Date().getDate();
+document.getElementById("suvichar").innerText = suvicharList[today-1];
 </script></body></html>
