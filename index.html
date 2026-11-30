@@ -1,126 +1,24 @@
-<!DOCTYPE html>
-<html lang="mr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Connect With Krishna</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#fff7ed;padding-bottom:80px}
-.header{background:#ff6b00;color:#fff;text-align:center;padding:20px;border-radius:0 0 25px 25px}
-.header h1{font-size:24px}
-.header p{font-size:13px;opacity:.9}
-.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;box-shadow:0 -2px 10px #0002;z-index:99}
-.tabs button{flex:1;padding:12px 2px;border:none;background:#fff;font-size:12px;cursor:pointer}
-.tabs button.active{color:#ff6b00;font-weight:bold;border-top:3px solid #ff6b00}
-.box{margin:15px;background:#fff;padding:15px;border-radius:15px;box-shadow:0 2px 10px #0001;display:none}
-.box.active{display:block}
-h3{color:#ff6b00;margin-bottom:8px}
-input,textarea,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
-.btn{background:#ff6b00;color:#fff;border:none;padding:13px;width:100%;border-radius:10px;font-size:16px;font-weight:bold;margin-top:8px}
-.btn-green{background:#25D366}
-.member{display:flex;gap:10px;align-items:center;border-bottom:1px solid #eee;padding:10px 0}
-.member img{width:50px;height:50px;border-radius:50%;object-fit:cover}
-#idCard{display:none;background:linear-gradient(135deg,#ff6b00,#ff9a00);color:#fff;padding:18px;border-radius:18px;text-align:center}
-#idCard .photo{width:90px;height:90px;border-radius:50%;border:3px solid #fff;object-fit:cover}
-.tag{background:#fff;color:#ff6b00;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:bold}
-.post{border:1px solid #eee;border-radius:12px;padding:12px;margin-bottom:10px}
-.suvichar-box{background:#FFF7CC;border:3px solid #FFC107;border-radius:18px;padding:16px;text-align:center;margin-bottom:12px}
-.suvichar-box h3{color:#FF4D00}
-.suvichar-box p{font-size:20px;font-weight:bold;line-height:1.5;margin:10px 0}
-.share-save{display:flex;gap:8px;margin-top:10px}
-.share-save button{flex:1;padding:12px;border:none;border-radius:10px;font-size:15px;font-weight:bold;color:#fff}
-</style>
-</head>
-<body>
-<div class="header">
-<h1>🙏 Connect With Krishna 🙏</h1>
-<p>कुटुंब • संगठन • समाजसेवा</p>
-</div>
-<div class="box active" id="tab-home">
-<h3>📢 Announcement</h3>
-<p>🔥 येत्या रविवारी रक्तदान शिबिर आहे. सर्व सदस्यांनी वेळेवर या.</p>
-<p style="font-size:13px;margin-top:6px;color:#666">- कृष्णा गुप्ता</p>
-<br>
-<div class="suvichar-box" id="suvicharBox">
-<h3>🌸 आजचा सुविचार 🌸</h3>
-<p id="suvicharText"></p>
-<p style="font-size:14px;color:#555;margin:0">- कृष्णा गुप्ता</p>
-<p id="suvicharDay" style="font-size:12px;color:#888;margin-top:6px"></p>
-</div>
-<div class="share-save">
-<button style="background:#25D366" onclick="shareSuvichar()">📤 SHARE</button>
-<button style="background:#007BFF" onclick="saveSuvichar()">⬇️ SAVE</button>
-<button style="background:#FF9800" onclick="nextSuvichar()">🔄 दुसरा</button>
-</div>
-<br>
-<h3>📝 नवीन पोस्ट</h3>
-<div class="post"><b>कृष्णा गुप्ता</b> • आज<br><br>सर्व परिवाराला नमस्कार 🙏 आपल्या संगठनचा नवीन कुटुंब सारखा App सुरू झाला आहे.<br><br>❤️ Like • 💬 Comment</div>
-<div class="post"><b>कृष्णा गुप्ता</b><br><br>📅 कार्यक्रम - रविवारी रक्तदान शिबिर<br>🩸 रक्तदान करायचं असेल तर खाली दाबा<br><button class="btn" onclick="window.open('https://wa.me/919892936314?text='+encodeURIComponent('मला रक्तदान करायचं आहे'))">🩸 रक्तदान साठी नाव द्या</button></div>
-</div>
-<div class="box" id="tab-members">
-<h3>👨‍👩‍👧‍👦 सदस्य लिस्ट</h3>
-<input placeholder="नावाने शोधा..." onkeyup="searchMem(this.value)">
-<div id="memList">
-<div class="member"><img src="https://i.pravatar.cc/100?img=12"><div><b>कृष्णा गुप्ता</b><br><small>क्रमांक 001 • समाजसेवक</small></div></div>
-<div class="member"><img src="https://i.pravatar.cc/100?img=32"><div><b>नवीन सदस्य</b><br><small>Join झाल्यावर इथे नाव येईल</small></div></div>
-</div>
-</div>
-<div class="box" id="tab-event">
-<h3>📅 कार्यक्रम</h3>
-<div class="post"><b>रक्तदान शिबिर</b><br>📅 येत्या रविवारी<br>📍 वेळेवर या<br><br><button class="btn" onclick="alert('तुमचं नाव येणाऱ्यांच्या लिस्ट मध्ये गेलं ✅')">✅ मी येणार आहे</button></div>
-<div class="post"><b>परिवार भेट</b><br>📅 पुढच्या महिन्यात<br>सर्व सदस्यांनी भेटायचं आहे.</div>
-</div>
-<div class="box" id="tab-blood">
-<h3>🩸 रक्तदाता लिस्ट</h3>
-<div class="member"><img src="https://i.pravatar.cc/100?img=12"><div><b>कृष्णा गुप्ता</b><br><small>Blood Group: O+ • 📞 9892936314</small></div></div>
-<p style="font-size:12px;color:#888;margin-top:8px">तुमचा Blood Group टाकायचा असेल तर Join फॉर्म मध्ये टाका.</p>
-<button class="btn" onclick="window.open('https://wa.me/919892936314?text='+encodeURIComponent('मला रक्तदाता व्हायचं आहे. माझं नाव: '))">🩸 रक्तदाता व्हा</button>
-</div>
-<div class="box" id="tab-join">
-<h3>📝 संगठन से जुड़े / Join व्हा</h3>
-<input id="name" placeholder="पूर्ण नाव *">
-<input id="mobile" placeholder="मोबाईल नंबर *">
-<input id="kramank" placeholder="तुमचा क्रमांक (उदा. 002)">
-<input id="pata" placeholder="पूर्ण पत्ता *">
-<input id="karya" placeholder="कार्य / पद - उदा. कार्यकर्ता, समाजसेवक">
-<input type="file" id="photoInput" accept="image/*">
-<button class="btn" onclick="makeID()">🪪 ID Card बनवा</button>
-<button class="btn btn-green" onclick="joinWhatsApp()">📲 जुळण्याची माहिती पाठवा</button>
-<br><br>
-<div id="idCard">
-<span class="tag">CONNECT WITH KRISHNA</span><br><br>
-<img id="idPhoto" class="photo" src="https://i.pravatar.cc/150?img=12"><br><br>
-<h2 id="idName">कृष्णा गुप्ता</h2>
-<p id="idKramank">क्रमांक : 001</p><br>
-<p id="idMobile">📞 9892936314</p>
-<p id="idPata">📍 महाराष्ट्र</p>
-<p id="idKarya">💼 समाजसेवक</p><br>
-<span class="tag">ABMVS • सदस्य</span>
-</div>
-<button class="btn btn-green" id="shareBtn" style="display:none" onclick="shareID()">📤 ID Share करा</button>
-<br>
-<h3>💼 नौकरी</h3>
-<textarea id="naukri" placeholder="नौकरी आहे का पाहिजे? लिहा..."></textarea>
-<button class="btn" onclick="sendNaukri()">नौकरी माहिती पाठवा</button>
-<br><br>
-<h3>📝 समस्या बताओ</h3>
-<textarea id="samasya" placeholder="तुमची समस्या लिहा..."></textarea>
-<button class="btn" onclick="sendSamasya()">समस्या पाठवा</button>
-</div>
-<div class="tabs">
-<button class="active" onclick="showTab('home',this)">🏠<br>होम</button>
-<button onclick="showTab('members',this)">👨‍👩‍👧‍👦<br>सदस्य</button>
-<button onclick="showTab('event',this)">📅<br>कार्यक्रम</button>
-<button onclick="showTab('blood',this)">🩸<br>रक्तदान</button>
-<button onclick="showTab('join',this)">📝<br>जुळा</button>
-</div>
+<!DOCTYPE html><html lang="mr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connect With Krishna</title><script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#fff7ed;padding-bottom:80px}.header{background:#ff6b00;color:#fff;text-align:center;padding:20px;border-radius:0 0 25px 25px}.tabs{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;box-shadow:0 -2px 10px #0002;z-index:99}.tabs button{flex:1;padding:12px 2px;border:none;background:#fff;font-size:12px}.tabs button.active{color:#ff6b00;font-weight:bold;border-top:3px solid #ff6b00}.box{margin:15px;background:#fff;padding:15px;border-radius:15px;display:none}.box.active{display:block}h3{color:#ff6b00;margin-bottom:8px}input,textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}.btn{background:#ff6b00;color:#fff;border:none;padding:13px;width:100%;border-radius:10px;font-size:16px;font-weight:bold;margin-top:8px}.btn-green{background:#25D366}.member{display:flex;gap:10px;align-items:center;border-bottom:1px solid #eee;padding:10px 0}.member img{width:50px;height:50px;border-radius:50%;object-fit:cover}#idCard{display:none;background:linear-gradient(135deg,#ff6b00,#ff9a00);color:#fff;padding:18px;border-radius:18px;text-align:center}#idCard .photo{width:90px;height:90px;border-radius:50%;border:3px solid #fff;object-fit:cover}.tag{background:#fff;color:#ff6b00;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:bold}.post{border:1px solid #eee;border-radius:12px;padding:12px;margin-bottom:10px}.suvichar-box{background:#FFF7CC;border:3px solid #FFC107;border-radius:18px;padding:16px;text-align:center}.suvichar-box p{font-size:20px;font-weight:bold;line-height:1.5;margin:10px 0}.share-save{display:flex;gap:8px;margin-top:10px}.share-save button{flex:1;padding:12px;border:none;border-radius:10px;font-size:15px;font-weight:bold;color:#fff}</style></head><body>
+<div class="header"><h1>🙏 Connect With Krishna 🙏</h1><p>कुटुंब • संगठन • समाजसेवा</p></div>
+<div class="box active" id="tab-home"><h3>📢 Announcement</h3><p>🔥 येत्या रविवारी रक्तदान शिबिर आहे. सर्व सदस्यांनी वेळेवर या.</p><p style="font-size:13px;color:#666">- कृष्णा गुप्ता</p><br><div class="suvichar-box" id="suvicharBox"><h3>🌸 आजचा सुविचार 🌸</h3><p id="suvicharText">"सेवा हाच खरा धर्म, हेच खरे राजकारण।"</p><p style="font-size:14px;color:#555">- कृष्णा गुप्ता</p><p id="suvicharDay" style="font-size:12px;color:#888">दिवस 1 / 30</p></div><div class="share-save"><button style="background:#25D366" onclick="shareSuvichar()">📤 SHARE</button><button style="background:#007BFF" onclick="saveSuvichar()">⬇️ SAVE</button><button style="background:#FF9800" onclick="nextSuvichar()">🔄 दुसरा</button></div><br><h3>📝 नवीन पोस्ट</h3><div class="post"><b>कृष्णा गुप्ता</b><br>सर्व परिवाराला नमस्कार 🙏 नवीन कुटुंब सारखा App सुरू झाला आहे.</div><div class="post"><b>📅 रक्तदान शिबिर - रविवारी</b><br><button class="btn" onclick="window.open('https://wa.me/919892936314?text='+encodeURIComponent('मला रक्तदान करायचं आहे'))">🩸 रक्तदान साठी नाव द्या</button></div></div>
+<div class="box" id="tab-members"><h3>👨‍👩‍👧‍👦 सदस्य लिस्ट</h3><input placeholder="नावाने शोधा..." onkeyup="searchMem(this.value)"><div id="memList"><div class="member"><img src="https://i.pravatar.cc/100?img=12"><div><b>कृष्णा गुप्ता</b><br><small>क्रमांक 001 • समाजसेवक</small></div></div><div class="member"><img src="https://i.pravatar.cc/100?img=32"><div><b>नवीन सदस्य</b><br><small>Join झाल्यावर नाव इथे येईल</small></div></div></div></div>
+<div class="box" id="tab-event"><h3>📅 कार्यक्रम</h3><div class="post"><b>रक्तदान शिबिर</b><br>📅 येत्या रविवारी - वेळेवर या<br><button class="btn" onclick="alert('तुमचं नाव लिस्ट मध्ये गेलं ✅')">✅ मी येणार आहे</button></div><div class="post"><b>परिवार भेट</b><br>📅 पुढच्या महिन्यात - सर्वांनी भेटायचं आहे.</div></div>
+<div class="box" id="tab-blood"><h3>🩸 रक्तदाता लिस्ट</h3><div class="member"><img src="https://i.pravatar.cc/100?img=12"><div><b>कृष्णा गुप्ता</b><br><small>Blood Group: O+ • 📞 9892936314</small></div></div><button class="btn" onclick="window.open('https://wa.me/919892936314?text='+encodeURIComponent('मला रक्तदाता व्हायचं आहे'))">🩸 रक्तदाता व्हा</button></div>
+<div class="box" id="tab-join"><h3>📝 Join व्हा</h3><input id="name" placeholder="पूर्ण नाव *"><input id="mobile" placeholder="मोबाईल नंबर *"><input id="kramank" placeholder="तुमचा क्रमांक (उदा. 002)"><input id="pata" placeholder="पूर्ण पत्ता *"><input id="karya" placeholder="कार्य / पद"><input type="file" id="photoInput" accept="image/*"><button class="btn" onclick="makeID()">🪪 ID Card बनवा</button><button class="btn btn-green" onclick="joinWhatsApp()">📲 जुळण्याची माहिती पाठवा</button><br><br><div id="idCard"><span class="tag">CONNECT WITH KRISHNA</span><br><br><img id="idPhoto" class="photo" src="https://i.pravatar.cc/150?img=12"><br><br><h2 id="idName">कृष्णा गुप्ता</h2><p id="idKramank">क्रमांक : 001</p><br><p id="idMobile">📞 9892936314</p><p id="idPata">📍 महाराष्ट्र</p><p id="idKarya">💼 समाजसेवक</p><br><span class="tag">ABMVS • सदस्य</span></div><button class="btn btn-green" id="shareBtn" style="display:none" onclick="shareID()">📤 ID Share करा</button><br><h3>💼 नौकरी</h3><textarea id="naukri" placeholder="नौकरी आहे का पाहिजे? लिहा..."></textarea><button class="btn" onclick="sendNaukri()">नौकरी माहिती पाठवा</button><br><br><h3>📝 समस्या बताओ</h3><textarea id="samasya" placeholder="तुमची समस्या लिहा..."></textarea><button class="btn" onclick="sendSamasya()">समस्या पाठवा</button></div>
+<div class="tabs"><button class="active" onclick="showTab('home',this)">🏠<br>होम</button><button onclick="showTab('members',this)">👨‍👩‍👧‍👦<br>सदस्य</button><button onclick="showTab('event',this)">📅<br>कार्यक्रम</button><button onclick="showTab('blood',this)">🩸<br>रक्तदान</button><button onclick="showTab('join',this)">📝<br>जुळा</button></div>
 <script>
-const suvichars=["सेवा हाच खरा धर्म, हेच खरे राजकारण।","सच्चा नेता वही जो सबको साथ लेकर चले।","कर्म करते जाओ, फल की चिंता मत करो।","यश त्यालाच मिळते जो हार मानत नाही।","माणुसकी हाच खरा धर्म आहे।","प्रत्येक सकाळ ही नवी संधी आहे।","मन जिंकले की जग जिंकले।","एकत्र आलो तर मोठं काम होतं।","चांगलं बोला, चांगलं वागा, चांगलं करा।","मदत करणं हीच खरी सेवा आहे।","धीर धरा, वेळ सगळं ठीक करतो।","परिवार हिच खरी ताकद आहे।","आजचं काम उद्यावर टाकू नका।","नम्रता हाच खरा मोठेपणा आहे।","सत्य नेहमी जिंकतं।","संगठनात शक्ती आहे।","लहान मदत पण मोठी असते।","शिक्षण हेच खरं धन आहे।","आरोग्य हीच खरी संपत्ती आहे।","रागावर विजय मिळवला की आयुष्य जिंकलं।","दुसऱ्याच्या आनंदात आनंद शोधा।","स्वप्नं बघा आणि ती पूर्ण करा।","कष्टाला पर्याय नाही।","एकमेकांना साथ द्या।","चांगल्या विचारांनी दिवस सुरू करा।","आई-वडिलांचा आशीर्वाद हेच बळ आहे।","प्रामाणिकपणा हाच खरा धर्म।","मैत्री हेच खरं नातं।","देवावर श्रद्धा ठेवा, कामावर विश्वास ठेवा।","आजचा दिवस खास बनवा।"];
-let ci=new Date().getDate()%30;
-function showSuvichar(){document.getElementById('suvicharText').innerText='"'+suvichars[ci]+'"';document.getElementById('suvicharDay').innerText='दिवस '+(ci+1)+' / 30';}showSuvichar();
+var suvichars=["सेवा हाच खरा धर्म, हेच खरे राजकारण।","सच्चा नेता वही जो सबको साथ लेकर चले।","कर्म करते जाओ, फल की चिंता मत करो।","यश त्यालाच मिळते जो हार मानत नाही।","माणुसकी हाच खरा धर्म आहे।","प्रत्येक सकाळ ही नवी संधी आहे।","मन जिंकले की जग जिंकले।","एकत्र आलो तर मोठं काम होतं।","चांगलं बोला, चांगलं वागा, चांगलं करा।","मदत करणं हीच खरी सेवा आहे।","धीर धरा, वेळ सगळं ठीक करतो।","परिवार हिच खरी ताकद आहे।","आजचं काम उद्यावर टाकू नका।","नम्रता हाच खरा मोठेपणा आहे।","सत्य नेहमी जिंकतं।","संगठनात शक्ती आहे।","लहान मदत पण मोठी असते।","शिक्षण हेच खरं धन आहे।","आरोग्य हीच खरी संपत्ती आहे।","रागावर विजय मिळवला की आयुष्य जिंकलं।","दुसऱ्याच्या आनंदात आनंद शोधा।","स्वप्नं बघा आणि ती पूर्ण करा।","कष्टाला पर्याय नाही।","एकमेकांना साथ द्या।","चांगल्या विचारांनी दिवस सुरू करा।","आई-वडिलांचा आशीर्वाद हेच बळ आहे।","प्रामाणिकपणा हाच खरा धर्म।","मैत्री हेच खरं नातं।","देवावर श्रद्धा ठेवा, कामावर विश्वास ठेवा।","आजचा दिवस खास बनवा।"];
+var ci=0;
+function showSuvichar(){document.getElementById('suvicharText').innerText='"'+suvichars[ci]+'"';document.getElementById('suvicharDay').innerText='दिवस '+(ci+1)+' / 30';}
 function nextSuvichar(){ci=(ci+1)%30;showSuvichar();}
-function shareSuvichar(){let t="🌸 *आजचा सुविचार* 🌸\n\n\""+suvichars[ci]+"\"\n\n- कृष्णा गुप्ता\n\nConnect With Krishna App";if(navigator.share)navigator.share({text:t});else window.open('https://wa.me/?text='+encodeURIComponent(t));}
-function saveSuvichar(){html2canvas(document.getElementById('suvicharBox')).then(c=>{let a=document.createElement('a');a.download='suvichar.png';a.href=c.toDataURL();a.click();alert('सुविचार SAVE झाला ✅');});}
-function showTab(id,btn){document.querySelectorAll('.box').forEach(b=>b.classList.remove('active'));document.getElementById('tab-'+id).classList.add('active');document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove
+function shareSuvichar(){var t="आजचा सुविचार: "+suvichars[ci]+" - कृष्णा गुप्ता";window.open('https://wa.me/?text='+encodeURIComponent(t));}
+function saveSuvichar(){html2canvas(document.getElementById('suvicharBox')).then(function(c){var a=document.createElement('a');a.download='suvichar.png';a.href=c.toDataURL();a.click();alert('सुविचार SAVE झाला');});}
+function showTab(id,btn){var boxes=document.querySelectorAll('.box');for(var i=0;i<boxes.length;i++){boxes[i].classList.remove('active');}document.getElementById('tab-'+id).classList.add('active');var tb=document.querySelectorAll('.tabs button');for(var j=0;j<tb.length;j++){tb[j].classList.remove('active');}btn.classList.add('active');window.scrollTo(0,0);}
+function searchMem(v){var ms=document.querySelectorAll('#memList .member');for(var i=0;i<ms.length;i++){ms[i].style.display=ms[i].innerText.toLowerCase().indexOf(v.toLowerCase())>-1?'flex':'none';}}
+document.getElementById('photoInput').addEventListener('change',function(e){var r=new FileReader();r.onload=function(){document.getElementById('idPhoto').src=r.result;};r.readAsDataURL(e.target.files[0]);});
+function makeID(){var n=document.getElementById('name').value||'कृष्णा गुप्ता';var m=document.getElementById('mobile').value||'9892936314';var k=document.getElementById('kramank').value||'001';var p=document.getElementById('pata').value||'महाराष्ट्र';var ka=document.getElementById('karya').value||'समाजसेवक';document.getElementById('idName').innerText=n;document.getElementById('idMobile').innerText='📞 '+m;document.getElementById('idKramank').innerText='क्रमांक : '+k;document.getElementById('idPata').innerText='📍 '+p;document.getElementById('idKarya').innerText='💼 '+ka;document.getElementById('idCard').style.display='block';document.getElementById('shareBtn').style.display='block';}
+function joinWhatsApp(){var n=document.getElementById('name').value;var m=document.getElementById('mobile').value;if(!n||!m){alert('नाव आणि मोबाईल टाका');return;}window.open('https://wa.me/919892936314?text='+encodeURIComponent('नवीन सदस्य: '+n+' | मोबाईल: '+m));}
+function sendSamasya(){var s=document.getElementById('samasya').value;if(!s){alert('समस्या लिहा');return;}window.open('https://wa.me/919892936314?text='+encodeURIComponent('समस्या: '+s));}
+function sendNaukri(){var s=document.getElementById('naukri').value;if(!s){alert('नौकरी माहिती लिहा');return;}window.open('https://wa.me/919892936314?text='+encodeURIComponent('नौकरी: '+s));}
+function shareID(){var n=document.getElementById('idName').innerText;window.open('https://wa.me/?text='+encodeURIComponent('Connect With Krishna - नाव: '+n));}
+</script></body></html>
